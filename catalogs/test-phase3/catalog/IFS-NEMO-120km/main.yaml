@@ -2,3 +2,21 @@ sources:
   empty:
     description: Empty catalog
     driver: null
+  t107:
+    description: '"IFS-NEMO-120km t107 1990, grids: tco79 eORCA1"'
+    metadata:
+      author: bsc984535
+      maintainer: not specified
+      machine: MN5
+      expid: t107
+      resolution_atm: tco79
+      resolution_oce: eORCA1
+      forcing: baseline-cont
+      start: '1990'
+      dashboard:
+        menu: t107
+        resolution_id: LR
+        note: null
+    driver: yaml_file_cat
+    args:
+      path: '{{CATALOG_DIR}}/t107.yaml'
