@@ -828,3 +828,34 @@ sources:
       consolidated: true
     metadata:
       source_grid_name: lon-lat-r100
+  r100-daily-zarr:
+    driver: zarr
+    description: AQUA zarr DROP-generated data daily at r100
+    args:
+      urlpath: '{{ LRA_PATH }}/ICON-5km/projections-ssp370/{{realization}}/r100/daily/{{stat}}/{{region}}/*_climatedt-gen2_ICON-5km_projections-ssp370_{{realization}}_r100_daily_{{stat}}_{{region}}_*.zarr'
+      chunks:
+        lat: -1
+        lon: -1
+        plev: 1
+        time: 31
+    metadata:
+      source_grid_name: r100
+    parameters:
+      realization:
+        description: Parameter realization
+        default: r1
+        type: str
+        allowed:
+        - r1
+      region:
+        description: Parameter region
+        default: global
+        type: str
+        allowed:
+        - global
+      stat:
+        description: Parameter stat
+        default: mean
+        type: str
+        allowed:
+        - mean
