@@ -75,6 +75,22 @@ MN5-o26.1:
   intake:
     DVC_PATH: /gpfs/scratch/ehpc01/input_data/applications/AQUA_O-26.1_v1.0/datasets
     DATA_PATH: null
+lumi-o27.1:
+  paths:
+    grids: /pfs/lustrep3/appl/local/climatedt/input_data/applications/AQUA_O-27.1_v1.0/grids
+    weights: /scratch/project_465001542/aqua_cache/weights
+    areas: /scratch/project_465001542/aqua_cache/areas
+  intake:
+    DVC_PATH: /pfs/lustrep3/appl/local/climatedt/input_data/applications/AQUA_O-27.1_v1.0/datasets
+    DATA_PATH: null
+MN5-o27.1:
+  paths:
+    grids: /gpfs/scratch/ehpc01/input_data/applications/AQUA_O-27.1_v1.0/grids
+    weights: /gpfs/scratch/ehpc123/aqua_cache/weights
+    areas: /gpfs/scratch/ehpc123/aqua_cache/areas
+  intake:
+    DVC_PATH: /gpfs/scratch/ehpc01/input_data/applications/AQUA_O-27.1_v1.0/datasets
+    DATA_PATH: null
 hpc2020:
   paths:
     grids: /ec/res4/hpcperm/itmn/data/aqua-dvc/grids
