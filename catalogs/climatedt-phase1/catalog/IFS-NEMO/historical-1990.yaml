@@ -449,7 +449,7 @@ sources:
         decode_times: true
         combine: by_coords
     metadata:
-      source_grid_name: lon-lat-r100
+      source_grid_name: lon-lat-r100-skipna
 
   lra-r100-daily:
     driver: netcdf
@@ -462,7 +462,7 @@ sources:
         decode_times: true
         combine: by_coords
     metadata:
-      source_grid_name: lon-lat
+      source_grid_name: lon-lat-r100-skipna
 
   # Note: in the new catalog entries the frequencies are named: monthly and annual instead of mon and ann
   aqua-timeseries-timeseries:

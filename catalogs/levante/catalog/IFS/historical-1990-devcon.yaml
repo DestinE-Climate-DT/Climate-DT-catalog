@@ -7,4 +7,4 @@ sources:
       chunks: {}
       xarray_kwargs:
     metadata:
-      source_grid_name: lon-lat
+      source_grid_name: lon-lat-r100-skipna

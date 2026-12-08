@@ -1154,7 +1154,7 @@ sources:
         decode_times: true
         combine: by_coords
     metadata:
-      source_grid_name: lon-lat-r100
+      source_grid_name: lon-lat-r100-skipna
   lra-r100-monthly-zarr:
     driver: zarr
     description: LRA data monthly at r100 in zarr format
@@ -1172,7 +1172,7 @@ sources:
         time: 1
       consolidated: true
     metadata:
-      source_grid_name: lon-lat-r100
+      source_grid_name: lon-lat-r100-skipna
 
   r100-daily-zarr:
     driver: zarr
@@ -1185,7 +1185,7 @@ sources:
         time: 31
         plev: 1
     metadata:
-      source_grid_name: r100
+      source_grid_name: lon-lat-r100-skipna
     parameters:
       realization:
         description: Parameter realization
