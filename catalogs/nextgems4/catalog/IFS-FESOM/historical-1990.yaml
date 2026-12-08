@@ -514,7 +514,7 @@ sources:
         decode_times: true
         combine: by_coords
     metadata:
-      source_grid_name: lon-lat
+      source_grid_name: lon-lat-r100-skipna
       fixer_name: fesom-destine-v1
 
   # Note: in the new catalog entries the frequencies are named: monthly and annual instead of mon and ann
