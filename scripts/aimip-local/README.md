@@ -52,6 +52,7 @@ Options of the generator:
 
 - `--root DIR`: path of the DRS tree on this machine (default: the one stored in the inventory);
 - `--aqua-data DIR`: where AQUA writes grids, weights and areas (default: `aqua-data` in the catalog folder);
+- `--fixer NAME`: AQUA fixer of every source (default `cmor-to-eccodes`, `none` for no fixer);
 - `-q`: do not list the sources.
 
 The DRS tree is the default of the `AIMIP_PATH` parameter, in `catalog.yaml` and in `machine.yaml`. The
@@ -79,13 +80,18 @@ Differences from the Levante scripts:
 - models and experiments are the ones found in the tree, not a fixed list;
 - ocean tables give `oce2d`/`oce3d` sources;
 - the AQUA grid comes from the dimensions of the data: `lon-lat`, or `lon-lat-depth` with a `depth` dimension;
+- the sources use the AQUA `cmor-to-eccodes` fixer (see below);
 - no reference datasets (ERA5, GPCP);
 - the generator also writes `machine.yaml`.
 
 ## Things to know
 
-- **No fixer**: names are renamed by the AQUA eccodes convention only (`tas` to `2t`, `psl` to `msl`, ...); `zg` and
-  other CMOR names without an eccodes alias keep their name.
+- **Fixer**: the sources use `cmor-to-eccodes`, which AQUA provides for CMOR-like output; no new fixer is needed.
+  The eccodes convention renames the CMOR names (`tas` to `2t`, `psl` to `msl`, `pr` to `tprate`, `tos`...) and
+  converts units when the files have `units`; `cmor-to-eccodes` adds what a rename cannot do: `tnlwrf = -rlut`,
+  `tnswrf = rsdt - rsut`, `snswrf`, `snlwrf`, `slhtf = -hfls`, `ishf = -hfss`, `ie = -evspsbl`, `z = zg * g`.
+  The CMOR variable is kept next to the derived one (e.g. both `zg` and `z`). When `z` is read, AQUA logs
+  `Requested derived variable z cannot be computed` although `z` comes out right: not investigated yet.
 - **3-D ocean fields are not regridded** with the AQUA grid definitions up to aqua-core 1.2.4: `lon-lat-depth` has
   no `path` (AQUA logs `Regridder for vertical coordinate depth not found`); a definition with
   `path: {depth: data}` works. Areas, field means and 2-D regridding work.

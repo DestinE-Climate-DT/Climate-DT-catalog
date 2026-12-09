@@ -39,8 +39,11 @@ TABLES = {
     "Oday": ("daily", "oce", 30),
 }
 VERTICAL_DIMS = ("plev", "model_layer", "lev", "depth")
-# AQUA grid of regular lat-lon data, by vertical dimension (other vertical dimensions: no regridding along them)
-GRIDS = {None: "lon-lat", "depth": "lon-lat-depth"}
+# AQUA grid of regular lat-lon data, by vertical dimension (other vertical dimensions: no regridding along them).
+# Pressure levels use lon-lat-skipna: the variables of a source are often on different levels (e.g. ta at 850 hPa,
+# zg at 500 hPa), so a level can be empty for one of them, and with lon-lat AQUA builds the regrid weights from
+# such an empty level and masks the whole grid (all values NaN after regridding).
+GRIDS = {None: "lon-lat", "plev": "lon-lat-skipna", "depth": "lon-lat-depth"}
 # AQUA fixer of CMOR-like output: eccodes renames, plus sign changes and derived variables (tnlwrf = -rlut, z = zg * g...)
 FIXER = "cmor-to-eccodes"
 MARKER = ".aimip-local-catalog"  # written in the catalog folder: the script only overwrites its own output
