@@ -833,8 +833,8 @@ sources:
       chunks:
         lat: -1
         lon: -1
-        time: 258
         plev: 1
+        time: 31
     metadata:
       source_grid_name: r100
     parameters:

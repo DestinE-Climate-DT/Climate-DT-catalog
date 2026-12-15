@@ -1209,10 +1209,10 @@ sources:
     args:
       urlpath: '{{ LRA_PATH }}/IFS-FESOM-5km/baseline-hist/{{realization}}/r100/daily/{{stat}}/{{region}}/*_climatedt-gen2_IFS-FESOM-5km_baseline-hist_{{realization}}_r100_daily_{{stat}}_{{region}}_*.zarr'
       chunks:
-        lon: -1
         lat: -1
+        lon: -1
+        plev: 1
         time: 31
-        plev: 8
     metadata:
       source_grid_name: r100
     parameters:
