@@ -2,3 +2,21 @@ sources:
   empty:
     description: Empty catalog
     driver: null
+  t11g:
+    description: '"IFS-FESOM-120km t11g 2017, grids: tco79 CORE2"'
+    metadata:
+      author: awi548625
+      maintainer: not specified
+      machine: MN5
+      expid: t11g
+      resolution_atm: tco79
+      resolution_oce: CORE2
+      forcing: story-nudging-hist
+      start: '2017'
+      dashboard:
+        menu: t11g
+        resolution_id: LR
+        note: null
+    driver: yaml_file_cat
+    args:
+      path: '{{CATALOG_DIR}}/t11g.yaml'
