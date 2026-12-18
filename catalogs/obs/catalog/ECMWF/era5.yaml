@@ -32,10 +32,11 @@ sources:
     driver: netcdf
     metadata:
       source_grid_name: era5-r025s
-      fixer_name: ERA5-destine-v2
+      deltat: 3600  # tp is the daily mean of the hourly accumulations
     args:
-      urlpath: '{{DVC_PATH}}/ERA5/day/ERA5_*_day_*.nc'
+      urlpath: '{{DVC_PATH}}/ERA5/day/ERA5_*_day*.nc'
       chunks: 
         time: 30
       xarray_kwargs:
+        join: outer  # tp has no data on the first and last day
         decode_times: True
