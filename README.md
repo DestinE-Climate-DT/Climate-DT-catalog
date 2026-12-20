@@ -29,7 +29,7 @@ If a catalog has some errata or some work to be done, a README file is present i
 To check that your changes to the catalog are correct, you can use the aqua code and run the following command:
 
 ```bash
-aqua add catalog_name -e /path/to/repo/catalogs/catalog_name
+aqua catalog add catalog_name -e /path/to/repo/catalogs/catalog_name
 ```
 
 If you want to know more on the AQUA code, please refer to the [AQUA documentation](https://aqua.readthedocs.io/en/latest/index.html).
