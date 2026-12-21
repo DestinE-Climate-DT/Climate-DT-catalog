@@ -814,7 +814,7 @@ sources:
         decode_times: true
         combine: by_coords
     metadata:
-      source_grid_name: lon-lat
+      source_grid_name: lon-lat-r100-skipna
     parameters:
       realization:
         description: Parameter realization
@@ -843,4 +843,4 @@ sources:
         time: 1
       consolidated: true
     metadata:
-      source_grid_name: lon-lat-r100
+      source_grid_name: lon-lat-r100-skipna
